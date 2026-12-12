@@ -11,14 +11,16 @@ The objective is to make sales performance easier to monitor by bringing key bus
 ## Tools and Technologies
 
 - **Google Looker Studio** — dashboard development, interactive reporting, and visualization.
-- **SQL** — date parsing and transformation.
+- **Looker Studio calculated fields** — date parsing and transformation.
 - **Data visualization and business intelligence** — presenting sales metrics in a form that supports analysis.
 
 ## Data Preparation
 
-The source data contained date values that were not interpreted correctly by the reporting environment. SQL was used to parse and standardize those values into a separate `parsed_date` column. The transformed column was then used for date-based reporting and filtering.
+The source data contained date values that were not consistently interpreted as dates by the reporting environment. A Looker Studio calculated field named `Parsed Date` was created to normalize the values.
 
-The exact SQL dialect and query are not documented here; they should be added once the original query is available.
+The formula trims whitespace and attempts to parse the source date using three formats: `YYYY-MM-DD`, `DD-MM-YYYY`, and `DD/MM/YYYY`. `COALESCE()` returns the first successfully parsed date. The resulting field is used for date-based reporting and filtering.
+
+The exact formula and its explanation are documented in [parsed-date-formula.md](../looker-studio/parsed-date-formula.md).
 
 ## Dashboard Capabilities
 
@@ -36,8 +38,9 @@ A PDF export of the dashboard is available in the repository as `Sales_Report-Da
 
 ## Repository Contents
 
-- `README.md` — project summary and setup/context.
+- `README.md` — project summary.
 - `Sales_Report-Dashboard.pdf` — static export of the dashboard.
+- `looker-studio/parsed-date-formula.md` — date parsing calculated field.
 - `documentation/project-overview.md` — detailed project overview.
 
 ## Author
