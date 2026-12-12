@@ -4,7 +4,7 @@
 An interactive sales analytics dashboard built using Google Looker Studio to monitor sales performance and visualize key business metrics.
 
 ## Live Dashboard
-[View Interactive Dashboard](YOUR_LOOKER_STUDIO_URL)
+[View Interactive Dashboard](https://datastudio.google.com/reporting/e65c5e71-f4ad-4efd-abec-0f6c8f749aff)
 
 ## Tools & Technologies
 - Google Looker Studio
